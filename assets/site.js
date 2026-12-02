@@ -12,13 +12,15 @@
     const host = ref ? ref.hostname.toLowerCase() : '';
     if (host === location.hostname) source = 'internal';
     else if (host === 'instagram.com' || host.endsWith('.instagram.com')) source = 'instagram';
+    else if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtu.be') source = 'youtube';
+    else if (/^(?:[a-z0-9-]+\.)?pinterest\.(?:com|jp|co\.uk|fr|es|de|ca|com\.au)$/.test(host) || host === 'pin.it') source = 'pinterest';
     else if (/^(www\.)?google\.[a-z.]+$/.test(host)) source = 'google';
     else if (host === 'bing.com' || host.endsWith('.bing.com')) source = 'bing';
     else if (/(^|\.)(yahoo\.[a-z.]+|duckduckgo\.com|baidu\.com|ecosia\.org|yandex\.[a-z]+)$/.test(host)) source = 'other_search';
     else if (host) source = 'other';
     // Read only recognized source labels locally; never transmit arbitrary query strings.
     const campaignSource = new URLSearchParams(location.search).get('utm_source');
-    if (campaignSource === 'instagram') source = 'instagram';
+    if (['instagram', 'pinterest', 'youtube'].includes(campaignSource)) source = campaignSource;
   } catch (_) {}
   const page = location.pathname.replace(/\/index\.html$/, '/');
   function count(event, placement) {
