@@ -24,7 +24,7 @@
   } catch (_) {}
   const page = location.pathname.replace(/\/index\.html$/, '/');
   function count(event, placement) {
-    if (!allowed || !endpoint.startsWith('https://') || location.hostname !== 'jannymax.zhizuzhefu.com') return;
+    if (!allowed || !endpoint.startsWith('https://') || location.hostname !== 'kikidub.com') return;
     const body = JSON.stringify({event, page, source, placement});
     // Tracking must never delay or prevent normal links from working.
     fetch(endpoint, {method:'POST', mode:'cors', credentials:'omit', keepalive:true,
